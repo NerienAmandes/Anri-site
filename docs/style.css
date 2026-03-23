@@ -173,7 +173,7 @@ nav::after {
 }
 
 .nav-live {
-  font-size: 11px;
+  font-size: 17px;
   letter-spacing: 3px;
   color: rgba(200, 160, 80, 0.25);
   display: flex;
