@@ -237,10 +237,14 @@ nav::after {
   position: relative;
   z-index: 5;
   display: grid;
-  grid-template-columns:1fr 300px 1fr;
+  /* Оставляем твои колонки */
+  grid-template-columns: 1fr 300px 1fr;
   min-height: 460px;
-  align-items: center;
-  padding: 0 48px;
+
+  /* ИСПРАВЛЯЕМ ТУТ: */
+  align-items: start; /* Все блоки прижмутся к верхнему краю */
+
+  padding: 60px 48px; /* Увеличим верхний отступ, чтобы не липло к наву */
   max-width: 1300px;
   margin: 0 auto;
   width: 100%;
@@ -276,7 +280,7 @@ nav::after {
 }
 
 .plate-key {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 4px;
   color: rgba(180, 100, 40, 0.45);
   margin-bottom: 5px;
@@ -284,7 +288,7 @@ nav::after {
 }
 
 .plate-val {
-  font-size: 15px;
+  font-size: 17px;
   letter-spacing: 1px;
   color: rgba(230, 195, 140, 0.8)
 }
@@ -298,13 +302,12 @@ nav::after {
 }
 
 .hero-center {
-  /* text-align: center; <-- можно оставить, но align-items важнее */
+  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center; /* Добавь это, чтобы контент был по центру высоты */
   gap: 10px;
-  padding: 40px 20px;
+  padding: 0 20px; /* Убери 40px сверху, оставь 0 */
 }
 
 .h-ornament {
@@ -412,11 +415,6 @@ nav::after {
   justify-content: flex-end
 }
 
-.char-wrap {
-  position: relative;
-  width: 220px;
-  height: 320px
-}
 
 .char-border {
   position: absolute;
@@ -471,17 +469,45 @@ nav::after {
   border-right-width: 1px
 }
 
+.char-wrap {
+  position: relative;
+  width: 220px; /* Твоя базовая ширина */
+  height: 320px; /* Твоя базовая высота */
+
+  /* Добавь это, чтобы картинка могла вылезать за пределы */
+  overflow: visible !important;
+
+  background: transparent; /* Убери заливку фона у этого блока, если она есть */
+}
+
+.char-portal {
+  position: absolute;
+  /* Размеры больше контейнера */
+  width: 260px; /* Увеличили на 40px */
+  height: 260px; /* Делаем квадрат, как сама картинка */
+
+  /* Центрирование и сдвиг */
+  top: 30px; /* Сдвигаем вниз от верхнего края рамки, чтобы уголки были видны */
+  left: 50%;
+  transform: translateX(-50%); /* Центрируем по горизонтали */
+
+  z-index: 2; /* Картинка поверх уголков */
+  pointer-events: none; /* Чтобы можно было кликать сквозь картинку, если нужно */
+}
+
 .char-border img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: contain; /* Сохраняем пропорции, не сжимаем */
+  display: block; /* Убери display:none! */
+  filter: drop-shadow(0 0 20px rgba(200, 100, 40, 0.4)); /* Легкое фэнтези-свечение */
   object-position: bottom;
-  display: none;
   position: relative;
   z-index: 2
 }
 
 .char-ph {
+  display: none !important;
   position: absolute;
   inset: 0;
   display: flex;
@@ -577,7 +603,7 @@ nav::after {
 .stats {
   display: flex;
   flex-direction: column;
-  gap: 18px
+  gap: 30px
 }
 
 .stat-row {
@@ -589,7 +615,7 @@ nav::after {
 .stat-lbl {
   display: flex;
   justify-content: space-between;
-  font-size: 15px;
+  font-size: 17px;
   letter-spacing: 2px;
   color: rgba(200, 160, 80, 0.5)
 }
@@ -686,13 +712,13 @@ footer::before {
 }
 
 .f-copy {
-  font-size: 10px;
+  font-size: 17px;
   letter-spacing: 3px;
   color: rgba(180, 120, 50, 0.25)
 }
 
 .f-sig {
-  font-size: 10px;
+  font-size: 17px;
   letter-spacing: 4px;
   color: rgba(200, 100, 40, 0.25)
 }
