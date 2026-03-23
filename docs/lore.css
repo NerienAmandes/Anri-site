@@ -1,0 +1,85 @@
+.page-main {
+  position: relative;
+  z-index: 5;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 52px 48px 80px
+}
+
+.page-header {
+  margin-bottom: 44px
+}
+
+.lore-stamp {
+  font-size: 11px;
+  letter-spacing: 6px;
+  color: rgba(200, 80, 20, 0.4);
+  margin-bottom: 12px
+}
+
+.page-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 48px;
+  color: #d4a850;
+  margin-bottom: 12px
+}
+
+.page-sub {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: rgba(220, 180, 110, 0.45);
+  line-height: 1.8
+}
+
+.lore-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px
+}
+
+.lore-block {
+  padding: 22px 24px;
+  border: 1px solid rgba(160, 80, 20, 0.18);
+  background: rgba(20, 12, 3, 0.6);
+  position: relative
+}
+
+.lore-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(200, 80, 20, 0.2), transparent)
+}
+
+.lore-block.redacted {
+  border-color: rgba(200, 80, 20, 0.25)
+}
+
+.lore-block-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(180, 100, 40, 0.45);
+  margin-bottom: 10px
+}
+
+.lore-block-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 17px;
+  color: rgba(220, 180, 110, 0.5);
+  line-height: 1.9
+}
+
+@media (max-width: 600px) {
+  .page-main {
+    padding: 36px 20px 60px
+  }
+
+  .page-title {
+    font-size: 34px
+  }
+}

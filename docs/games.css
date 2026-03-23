@@ -1,0 +1,19 @@
+.page-main{position:relative;z-index:5;max-width:900px;margin:0 auto;padding:52px 48px 80px}
+.page-header{margin-bottom:44px}
+.page-title{font-family:'Cinzel Decorative',serif;font-size:48px;color:#d4a850;margin-bottom:12px}
+.page-sub{font-family:'EB Garamond',serif;font-style:italic;font-size:17px;color:rgba(220,180,110,0.45);line-height:1.8}
+.games-sections{display:flex;flex-direction:column;gap:44px}
+.games-section{}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.section-icon{font-size:14px;color:rgba(200,130,50,0.5)}
+.section-name{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:rgba(180,100,40,0.45)}
+.section-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(160,80,20,0.2),transparent)}
+.section-count{font-size:11px;letter-spacing:2px;color:rgba(180,100,40,0.3)}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.game-card{padding:16px 18px;border:1px solid rgba(140,70,20,0.15);background:rgba(20,12,3,0.5);transition:all .25s;position:relative}
+.game-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:rgba(180,70,20,0.3)}
+.game-card:hover{border-color:rgba(180,100,30,0.35);background:rgba(40,22,5,0.5)}
+.game-title{font-size:14px;letter-spacing:1px;color:rgba(230,195,140,0.8);margin-bottom:4px}
+.game-genre{font-size:11px;letter-spacing:2px;color:rgba(180,120,50,0.35)}
+.game-badge{display:inline-block;font-size:9px;letter-spacing:2px;padding:3px 8px;margin-top:8px;border:1px solid rgba(160,80,20,0.25);color:rgba(200,140,60,0.5)}
+@media(max-width:600px){.games-grid{grid-template-columns:1fr 1fr}.page-main{padding:36px 20px 60px}.page-title{font-size:34px}}

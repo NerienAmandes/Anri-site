@@ -1,0 +1,125 @@
+.page-main {
+  position: relative;
+  z-index: 5;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 52px 48px 80px
+}
+
+.page-header {
+  margin-bottom: 44px
+}
+
+.page-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 48px;
+  color: #d4a850;
+  margin-bottom: 12px
+}
+
+.page-sub {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: rgba(220, 180, 110, 0.45);
+  line-height: 1.8
+}
+
+.v3-wrap {
+  display: grid;
+  grid-template-columns:1fr 1fr;
+  gap: 40px;
+  margin-bottom: 28px
+}
+
+.v3-col-title {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(180, 100, 40, 0.45);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(160, 80, 20, 0.15)
+}
+
+.v3-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(160, 80, 20, 0.08)
+}
+
+.v3-item:last-child {
+  border-bottom: none
+}
+
+.v3-item.off {
+  opacity: .3
+}
+
+.v3-line {
+  flex-shrink: 0;
+  margin-top: 4px
+}
+
+.v3-circle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(200, 80, 20, 0.7)
+}
+
+.v3-circle.maybe {
+  background: transparent;
+  border: 1.5px solid rgba(200, 80, 20, 0.4)
+}
+
+.v3-circle.off {
+  background: rgba(140, 80, 20, 0.2)
+}
+
+.v3-day {
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: rgba(230, 195, 140, 0.75)
+}
+
+.v3-time {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: rgba(200, 130, 50, 0.6);
+  margin-top: 3px
+}
+
+.v3-time.muted {
+  color: rgba(180, 100, 40, 0.35)
+}
+
+.schedule-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 22px;
+  border: 1px solid rgba(160, 80, 20, 0.15);
+  background: rgba(20, 12, 3, 0.5);
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: rgba(200, 160, 80, 0.35);
+  line-height: 1.7
+}
+
+@media (max-width: 600px) {
+  .v3-wrap {
+    grid-template-columns:1fr
+  }
+
+  .page-main {
+    padding: 36px 20px 60px
+  }
+
+  .page-title {
+    font-size: 34px
+  }
+}

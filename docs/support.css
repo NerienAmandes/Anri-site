@@ -1,0 +1,198 @@
+.page-main {
+  position: relative;
+  z-index: 5;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 52px 48px 80px
+}
+
+.support-layout {
+  display: grid;
+  grid-template-columns:1fr 320px;
+  gap: 56px;
+  align-items: start
+}
+
+.page-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 48px;
+  color: #d4a850;
+  margin-bottom: 16px
+}
+
+.support-desc {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: rgba(220, 180, 110, 0.45);
+  line-height: 1.9;
+  margin-bottom: 28px;
+  max-width: 400px
+}
+
+.support-card {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid rgba(160, 80, 20, 0.18);
+  background: rgba(20, 12, 3, 0.6);
+  margin-bottom: 12px;
+  position: relative
+}
+
+.support-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(200, 80, 20, 0.2), transparent)
+}
+
+.card-icon {
+  font-size: 18px;
+  color: rgba(200, 130, 50, 0.5);
+  flex-shrink: 0;
+  margin-top: 2px
+}
+
+.card-title {
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: rgba(220, 175, 90, 0.75);
+  margin-bottom: 4px
+}
+
+.card-desc {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: rgba(200, 160, 80, 0.35);
+  margin-bottom: 12px;
+  line-height: 1.6
+}
+
+.support-note {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 1px solid rgba(160, 80, 20, 0.1);
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: rgba(180, 130, 50, 0.35);
+  line-height: 1.7;
+  background: rgba(15, 8, 2, 0.4)
+}
+
+.support-right {
+  padding-top: 80px
+}
+
+.ways-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(180, 100, 40, 0.4);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px
+}
+
+.ways-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(160, 80, 20, 0.2), transparent)
+}
+
+.ways-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 28px
+}
+
+.way-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(160, 80, 20, 0.08)
+}
+
+.way-item:last-child {
+  border-bottom: none
+}
+
+.way-icon {
+  font-size: 13px;
+  color: rgba(200, 130, 50, 0.4);
+  flex-shrink: 0;
+  margin-top: 2px
+}
+
+.way-title {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: rgba(220, 175, 90, 0.65);
+  margin-bottom: 3px
+}
+
+.way-desc {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(180, 130, 50, 0.35);
+  line-height: 1.6
+}
+
+.socials-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(180, 100, 40, 0.35);
+  margin-bottom: 10px
+}
+
+.socials-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap
+}
+
+.social-pill {
+  padding: 7px 14px;
+  border: 1px solid rgba(160, 80, 20, 0.18);
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(200, 150, 60, 0.45);
+  text-decoration: none;
+  transition: all .2s
+}
+
+.social-pill:hover {
+  border-color: rgba(200, 110, 30, 0.45);
+  color: rgba(220, 170, 70, 0.8)
+}
+
+@media (max-width: 720px) {
+  .support-layout {
+    grid-template-columns:1fr;
+    gap: 36px
+  }
+
+  .support-right {
+    padding-top: 0
+  }
+
+  .page-main {
+    padding: 36px 20px 60px
+  }
+
+  .page-title {
+    font-size: 34px
+  }
+}

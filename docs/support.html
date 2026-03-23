@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){var t=localStorage.getItem("anri-theme")||"dark";document.documentElement.className=t;})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Алтарь — Анри</title>
+  <link rel="stylesheet" href="support.css">
+</head>
+<body>
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-menu" id="mobile-menu"><a href="index.html">Хроники</a>
+  <a href="schedule.html">Расписание</a>
+  <a href="games.html">Свитки</a>
+  <a href="lore.html">Лор</a>
+  <a href="support.html">Алтарь</a><div class="mobile-live"><span class="live-dot"></span>Offline</div></div>
+<div class="bg-layer">
+  <div class="bg-scene"></div>
+  <div class="bg-temple-wrap">
+    <svg class="bg-temple" width="800" height="260" viewBox="0 0 800 260" preserveAspectRatio="xMidYMax meet">
+      <path d="M300 260L300 100L325 65L350 100L350 260Z" fill="#c87040" opacity=".5"/>
+      <path d="M370 260L370 70L400 25L430 70L430 260Z" fill="#c87040" opacity=".6"/>
+      <path d="M450 260L450 115L475 85L500 115L500 260Z" fill="#c87040" opacity=".45"/>
+      <path d="M240 260L760 260L730 205L270 205Z" fill="#8a5020" opacity=".35"/>
+    </svg>
+  </div>
+  <div class="sparks-wrap" id="sparks"></div>
+</div>
+<nav>
+  <a class="nav-logo" href="index.html">АНРИ</a>
+  <div class="nav-links"><a href="index.html">Хроники</a>
+    <a href="schedule.html">Расписание</a>
+    <a href="games.html">Свитки</a>
+    <a href="lore.html">Лор</a>
+    <a href="support.html">Алтарь</a></div>
+  <div class="nav-right"><div class="nav-live"><span class="live-dot"></span>Offline</div><button class="burger" id="burger"><span></span><span></span><span></span></button></div>
+</nav>
+<main class="page-main">
+  <div class="support-layout">
+    <div class="support-left">
+      <h1 class="page-title">Алтарь</h1>
+      <p class="support-desc">Стримы делаются ради удовольствия — твоего и моего.<br>Поддержка всегда приятна и никогда не обязательна. ✦</p>
+      <div class="support-card">
+        <div class="card-icon">◈</div>
+        <div><div class="card-title">Donation Alerts</div><div class="card-desc">Донат во время стрима.</div><a class="hbtn" href="#" target="_blank">Задонатить ✦</a></div>
+      </div>
+      <div class="support-card">
+        <div class="card-icon">▶</div>
+        <div><div class="card-title">Фоллов на Twitch</div><div class="card-desc">Бесплатно и очень приятно.</div><a class="hbtn" href="https://twitch.tv/" target="_blank">Зафолловить</a></div>
+      </div>
+      <div class="support-note"><span>⟡</span>Донаты идут на развитие стрима. Чарджбэки расстраивают древних драконов.</div>
+    </div>
+    <div class="support-right">
+      <div class="ways-label">Другие способы</div>
+      <div class="ways-list">
+        <div class="way-item"><div class="way-icon">✦</div><div><div class="way-title">Просто приходи</div><div class="way-desc">Живой чат — лучшая поддержка.</div></div></div>
+        <div class="way-item"><div class="way-icon">⟡</div><div><div class="way-title">Поделись клипом</div><div class="way-desc">Расскажи другу о стриме.</div></div></div>
+        <div class="way-item"><div class="way-icon">◎</div><div><div class="way-title">Фан-арт</div><div class="way-desc">Нарисовала — кидай в соцсети.</div></div></div>
+      </div>
+      <div class="socials-block">
+        <div class="socials-label">Хроники</div>
+        <div class="socials-row">
+          <a class="social-pill" href="https://twitch.tv/" target="_blank">Twitch</a>
+          <a class="social-pill" href="#" target="_blank">ВКонтакте</a>
+          <a class="social-pill" href="#" target="_blank">Telegram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="f-copy">© 2026 Анри</div>
+  <div class="f-sig">⟡ Дракон ✦ Горы ⟡</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

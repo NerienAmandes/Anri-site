@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function () {
+    var t = localStorage.getItem("anri-theme") || "dark";
+    document.documentElement.className = t;
+  })()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Свитки — Анри</title>
+  <link rel="stylesheet" href="games.css">
+</head>
+<body>
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-menu" id="mobile-menu"><a href="index.html">Хроники</a>
+  <a href="schedule.html">Расписание</a>
+  <a href="games.html">Свитки</a>
+  <a href="lore.html">Лор</a>
+  <a href="support.html">Алтарь</a>
+  <div class="mobile-live"><span class="live-dot"></span>Offline</div>
+</div>
+<div class="bg-layer">
+  <div class="bg-scene"></div>
+  <div class="bg-temple-wrap">
+    <svg class="bg-temple" width="800" height="260" viewBox="0 0 800 260" preserveAspectRatio="xMidYMax meet">
+      <path d="M300 260L300 100L325 65L350 100L350 260Z" fill="#c87040" opacity=".5"/>
+      <path d="M370 260L370 70L400 25L430 70L430 260Z" fill="#c87040" opacity=".6"/>
+      <path d="M450 260L450 115L475 85L500 115L500 260Z" fill="#c87040" opacity=".45"/>
+      <path d="M240 260L760 260L730 205L270 205Z" fill="#8a5020" opacity=".35"/>
+    </svg>
+  </div>
+  <div class="sparks-wrap" id="sparks"></div>
+</div>
+<nav>
+  <a class="nav-logo" href="index.html">АНРИ</a>
+  <div class="nav-links"><a href="index.html">Хроники</a>
+    <a href="schedule.html">Расписание</a>
+    <a href="games.html">Свитки</a>
+    <a href="lore.html">Лор</a>
+    <a href="support.html">Алтарь</a></div>
+  <div class="nav-right">
+    <div class="nav-live"><span class="live-dot"></span>Offline</div>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<main class="page-main">
+  <div class="page-header">
+    <h1 class="page-title">Свитки</h1>
+    <p class="page-sub">Игровые хроники — что покоряю сейчас и что ждёт своего часа.</p>
+  </div>
+  <div class="games-sections" id="games-sections"></div>
+</main>
+<footer>
+  <div class="f-copy">© 2026 Нэриэн</div>
+  <div class="f-sig">⟡ Дракон ✦ Горы ⟡</div>
+</footer>
+<script src="script.js"></script>
+<script src="games.js"></script>
+</body>
+</html>

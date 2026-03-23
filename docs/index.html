@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анри — Дракон</title>
+  <script>(function () {
+    var t = localStorage.getItem('anri-theme') || 'dark';
+    document.documentElement.className = t;
+  })()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" class="active">Хроники</a>
+  <a href="schedule.html">Расписание</a>
+  <a href="games.html">Свитки</a>
+  <a href="lore.html">Лор</a>
+  <a href="support.html">Алтарь</a>
+  <div class="mobile-live"><span class="live-dot"></span>Offline</div>
+</div>
+
+<div class="bg-layer">
+  <div class="bg-scene"></div>
+  <div class="bg-temple-wrap">
+    <svg class="bg-temple" width="800" height="260" viewBox="0 0 800 260" preserveAspectRatio="xMidYMax meet">
+      <path d="M300 260L300 100L325 65L350 100L350 260Z" fill="#c87040" opacity=".5"/>
+      <path d="M370 260L370 70L400 25L430 70L430 260Z" fill="#c87040" opacity=".6"/>
+      <path d="M450 260L450 115L475 85L500 115L500 260Z" fill="#c87040" opacity=".45"/>
+      <path d="M240 260L760 260L730 205L270 205Z" fill="#8a5020" opacity=".35"/>
+      <rect x="370" y="25" width="60" height="10" fill="#c87040" opacity=".5"/>
+      <rect x="300" y="65" width="50" height="6" fill="#a86030" opacity=".4"/>
+      <rect x="450" y="85" width="50" height="6" fill="#a86030" opacity=".35"/>
+    </svg>
+  </div>
+  <div class="sparks-wrap" id="sparks"></div>
+</div>
+
+<nav>
+  <a class="nav-logo" href="index.html">АНРИ</a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Хроники</a>
+    <a href="schedule.html">Расписание</a>
+    <a href="games.html">Свитки</a>
+    <a href="lore.html">Лор</a>
+    <a href="support.html">Алтарь</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-live"><span class="live-dot"></span>Offline</div>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="plate">
+      <div class="plate-key">Раса</div>
+      <div class="plate-val">Дракон</div>
+    </div>
+    <div class="plate">
+      <div class="plate-key">Глаза</div>
+      <div class="plate-val"><span class="eye-g">●</span> <span class="eye-o">●</span> Гетерохромия</div>
+    </div>
+    <div class="plate">
+      <div class="plate-key">Масть</div>
+      <div class="plate-val">Алые волосы · Тёмные рога</div>
+    </div>
+    <div class="plate">
+      <div class="plate-key">Происхождение</div>
+      <div class="plate-val">Горные руины</div>
+    </div>
+  </div>
+
+  <div class="hero-center">
+    <div class="hero-content-cluster">
+      <div class="h-ornament">⟡ ✦ ⟡</div>
+      <div class="h-tag">Витубер · Дракон</div>
+      <div class="h-name">АНРИ</div>
+      <div class="h-name-sub">из древних гор</div>
+      <div class="h-divider"><span>✦</span></div>
+      <p class="h-sub">Древняя и опасная. Смотрит стримы из руин горного храма, где когда-то была сила.</p>
+      <div class="h-btns">
+        <a class="hbtn" href="https://twitch.tv/" target="_blank">Twitch</a>
+        <a class="hbtn" href="support.html">Поддержать</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="char-wrap">
+      <div class="char-border">
+        <div class="c-corner c-tl"></div>
+        <div class="c-corner c-tr"></div>
+        <div class="c-corner c-bl"></div>
+        <div class="c-corner c-br"></div>
+        <!-- 👇 Замени src на путь к картинке и убери style="display:none" -->
+        <img src="" alt="Анри" id="char-img" style="display:none">
+        <div class="char-ph" id="char-ph">
+          <div class="char-ph-icon">🐉</div>
+          <div class="char-ph-txt">Портрет</div>
+          <div class="char-ph-rune">— ✦ —</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="about">
+  <div class="about-left">
+    <div class="sec-label">Хроники</div>
+    <h2 class="about-title">Кто такая Анри?</h2>
+    <div class="about-body">
+      Дракон из забытых горных руин.<br><br>
+      Красные волосы, тёмные рога, два разных глаза — один зелёный, другой оранжевый. Древняя, загадочная, и почему-то
+      решившая стримить.
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="sec-label">Силы</div>
+    <div class="stats">
+      <div class="stat-row">
+        <div class="stat-lbl"><span>Загадочность</span><span>95%</span></div>
+        <div class="stat-bar">
+          <div class="stat-fill" data-w="95" style="background:linear-gradient(90deg,#c84020,#a03010)"></div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-lbl"><span>Мощь дракона</span><span>100%</span></div>
+        <div class="stat-bar">
+          <div class="stat-fill" data-w="100" style="background:linear-gradient(90deg,#c87020,#a05010)"></div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-lbl"><span>Уют на стриме</span><span>80%</span></div>
+        <div class="stat-bar">
+          <div class="stat-fill" data-w="80" style="background:linear-gradient(90deg,#c84020,#a03010)"></div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-lbl"><span>Раскрытый лор</span><span>??%</span></div>
+        <div class="stat-bar">
+          <div class="stat-fill" data-w="15" style="background:rgba(200,100,40,0.2)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="platforms">
+  <div class="sec-label">Найти меня</div>
+  <div class="plat-grid">
+    <a class="plat-card" href="https://twitch.tv/" target="_blank">
+      <div class="plat-name">Twitch</div>
+      <div class="plat-handle">ник</div>
+    </a>
+    <a class="plat-card" href="#" target="_blank">
+      <div class="plat-name">ВКонтакте</div>
+      <div class="plat-handle">ник</div>
+    </a>
+    <a class="plat-card" href="#" target="_blank">
+      <div class="plat-name">Telegram</div>
+      <div class="plat-handle">ник</div>
+    </a>
+    <a class="plat-card" href="#" target="_blank">
+      <div class="plat-name">YouTube</div>
+      <div class="plat-handle">ник</div>
+    </a>
+    <a class="plat-card" href="#" target="_blank">
+      <div class="plat-name">Discord</div>
+      <div class="plat-handle">ник</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="f-copy">© 2026 Нэриэн</div>
+  <div class="f-sig">⟡ Дракон ✦ Горы ⟡</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
