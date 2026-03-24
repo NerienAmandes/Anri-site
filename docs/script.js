@@ -1,36 +1,45 @@
 // ============================================================
-// IS_LIVE — поменяй на true перед стримом
+// НАСТРОЙКИ
 // ============================================================
-const IS_LIVE = true;
+const IS_LIVE = true; // Поменяй на false, если не в эфире
 
-document.querySelectorAll('.live-dot').forEach(d => d.classList.toggle('online', IS_LIVE));
+// ============================================================
+// СОСТОЯНИЕ LIVE
+// ============================================================
+document.querySelectorAll('.live-dot').forEach(d =>
+  d.classList.toggle('online', IS_LIVE)
+);
+
 document.querySelectorAll('.nav-live').forEach(el => {
-  el.childNodes.forEach(n => {
-    if (n.nodeType === 3 && n.textContent.trim()) n.textContent = IS_LIVE ? 'Live' : 'Offline'
-  });
+  const textNode = Array.from(el.childNodes).find(
+    n => n.nodeType === 3 && n.textContent.trim()
+  );
+  if (textNode) {
+    textNode.textContent = IS_LIVE ? ' Live' : ' Offline';
+  }
 });
 
-
 // ============================================================
-// ТЕМА — переключалка
+// ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ
 // ============================================================
 const savedTheme = localStorage.getItem('anri-theme') || 'dark';
-document.body.classList.add(savedTheme);
 document.documentElement.className = savedTheme;
+document.body.classList.add(savedTheme);
 
 const themeToggle = document.getElementById('theme-toggle');
 if (themeToggle) {
   themeToggle.addEventListener('click', () => {
-    const isLight = document.body.classList.contains('light');
+    const isLight = document.documentElement.classList.contains('light');
     const newTheme = isLight ? 'dark' : 'light';
-    document.body.classList.replace(isLight ? 'light' : 'dark', newTheme);
+
     document.documentElement.className = newTheme;
+    document.body.classList.remove('light', 'dark');
+    document.body.classList.add(newTheme);
     localStorage.setItem('anri-theme', newTheme);
   });
 }
-
 // ============================================================
-// ЛОАДЕР — пламя
+// ЛОАДЕР
 // ============================================================
 function createLoader() {
   const l = document.createElement('div');
@@ -50,7 +59,7 @@ function createLoader() {
 const loader = createLoader();
 setTimeout(() => {
   loader.classList.add('fade-out');
-  setTimeout(() => loader.classList.add('hidden'), 600)
+  setTimeout(() => loader.classList.add('hidden'), 600);
 }, 2000);
 
 // ============================================================
@@ -62,12 +71,12 @@ if (img) {
   img.onload = () => {
     if (img.naturalWidth > 0) {
       img.style.display = 'block';
-      if (ph) ph.style.display = 'none'
+      if (ph) ph.style.display = 'none';
     }
   };
   if (img.complete && img.naturalWidth > 0) {
     img.style.display = 'block';
-    if (ph) ph.style.display = 'none'
+    if (ph) ph.style.display = 'none';
   }
 }
 
@@ -85,11 +94,11 @@ if (sp) {
 }
 
 // ============================================================
-// ПОЛОСКИ
+// ПОЛОСКИ СТАТОВ
 // ============================================================
 setTimeout(() => {
   document.querySelectorAll('.stat-fill').forEach(el => {
-    el.style.width = el.dataset.w + '%'
+    el.style.width = el.dataset.w + '%';
   });
 }, 400);
 
@@ -125,13 +134,13 @@ document.querySelectorAll('a[href]').forEach(link => {
     e.preventDefault();
     document.body.classList.add('page-exit');
     setTimeout(() => {
-      window.location.href = href
+      window.location.href = href;
     }, 300);
   });
 });
 
 // ============================================================
-// ПЛАТФОРМЫ — редактируй этот список
+// ПЛАТФОРМЫ
 // ============================================================
 const PLATFORMS = [
   {name: 'Twitch', handle: 'твой_ник', href: 'https://twitch.tv/', icon: 'twitch'},
@@ -147,54 +156,7 @@ if (platGrid && typeof ICONS !== 'undefined') {
     const a = document.createElement('a');
     a.className = 'plat-card';
     a.href = p.href;
-    if (p.href !== '#') a.tarconst
-    IS_LIVE = false;
-
-// Состояние Live
-    document.querySelectorAll('.live-dot').forEach(d => d.classList.toggle('online', IS_LIVE));
-    document.querySelectorAll('.nav-live').forEach(el => {
-      const statusText = el.lastChild;
-      if (statusText) statusText.textContent = IS_LIVE ? ' Live' : ' Offline';
-    });
-
-// Переключатель темы
-    const themeToggle = document.getElementById('theme-toggle');
-    if (themeToggle) {
-      themeToggle.addEventListener('click', () => {
-        const isLight = document.body.classList.contains('light');
-        const newTheme = isLight ? 'dark' : 'light';
-        document.body.classList.toggle('light');
-        document.documentElement.className = newTheme;
-        localStorage.setItem('anri-theme', newTheme);
-      });
-    }
-
-// Генерация искр
-    const sparksContainer = document.getElementById('sparks');
-    if (sparksContainer) {
-      for (let i = 0; i < 15; i++) {
-        const s = document.createElement('div');
-        s.className = 'spark';
-        s.style.left = Math.random() * 100 + '%';
-        s.style.bottom = Math.random() * 20 + '%';
-        s.style.animationDelay = Math.random() * 5 + 's';
-        sparksContainer.appendChild(s);
-      }
-    }
-
-// Бургер-меню
-    const burger = document.getElementById('burger');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const overlay = document.getElementById('mobile-overlay');
-
-    if (burger) {
-      burger.addEventListener('click', () => {
-        burger.classList.toggle('open');
-        mobileMenu.classList.toggle('open');
-        overlay.classList.toggle('open');
-      });
-    }
-    get = '_blank';
+    if (p.href !== '#') a.target = '_blank';
     a.innerHTML = `
       <div class="plat-ico-wrap">${ICONS[p.icon] || ''}</div>
       <div>

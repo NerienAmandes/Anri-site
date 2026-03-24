@@ -22,7 +22,7 @@ html.light {
 
 body {
   font-family: 'Cormorant Garamond', serif;
-  font-weight: 400;
+  font-weight: 700;
   font-size: 20px;
   overflow-x: hidden;
   background: #0d0805;
@@ -246,7 +246,7 @@ nav::after {
   background: rgba(30, 15, 5, 0.6);
   cursor: pointer;
   position: relative;
-  transition: background .3s;
+  transition: background 0.3s ease, border-color 0.3s ease;
   flex-shrink: 0;
 }
 
@@ -259,7 +259,7 @@ nav::after {
   height: 16px;
   border-radius: 50%;
   background: #c8a040;
-  transition: transform .3s;
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 
 body.light .theme-toggle::after {
@@ -276,28 +276,31 @@ body.light .theme-toggle {
   position: relative;
   z-index: 5;
   display: grid;
-  grid-template-columns: 1fr 300px 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   min-height: 460px;
-  align-items: start;
+  align-items: start; /* Все колонки начинаются сверху */
   padding: 60px 48px;
   max-width: 1300px;
   margin: 0 auto;
   width: 100%;
+  gap: 40px;
 }
 
 .hero-left {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  flex-direction: column; /* Одна под другой */
+  gap: 27px;
+  justify-content: flex-start;
 }
 
 .plate {
-  padding: 14px 20px;
+  padding: 12px 16px;
   background: rgba(25, 14, 5, 0.75);
   border: 1px solid rgba(140, 70, 20, 0.18);
   border-left: 2px solid rgba(180, 70, 20, 0.4);
   position: relative;
   transition: border-color .2s;
+  width: 100%; /* На всю ширину */
 }
 
 .plate::before {
@@ -316,11 +319,11 @@ body.light .theme-toggle {
 
 .plate-key {
   font-family: 'Cinzel', serif;
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   color: rgba(200, 130, 60, 0.75);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
   text-transform: uppercase;
 }
 
@@ -341,6 +344,7 @@ body.light .theme-toggle {
 }
 
 .hero-center {
+
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -417,7 +421,7 @@ body.light .theme-toggle {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
   font-size: 22px;
-  font-weight: 400;
+  font-weight: 700;
   text-align: center;
   color: rgba(230, 195, 140, 0.78);
   line-height: 1.85;
@@ -428,21 +432,22 @@ body.light .theme-toggle {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-left: 180px;
 }
 
 .h-btns {
   display: flex;
-  gap: 10px;
+  gap: 14px;
   margin-top: 30px;
+  justify-content: center;
+  flex-wrap: nowrap;
 }
 
 .hbtn {
   font-family: 'Cinzel', serif;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
-  padding: 12px 28px;
+  padding: 11px 24px;
   border: 1px solid rgba(200, 160, 60, 0.6);
   background: rgba(30, 18, 5, 0.6);
   color: #d4b050;
@@ -450,6 +455,7 @@ body.light .theme-toggle {
   transition: all .25s;
   text-decoration: none;
   display: inline-block;
+  white-space: nowrap;
 }
 
 .hbtn:hover {
@@ -461,90 +467,46 @@ body.light .theme-toggle {
 .hero-right {
   display: flex;
   justify-content: flex-end;
+  align-items: flex-start;
+  margin-top: 40px; /* Выравнивание с карточками */
 }
 
-.char-border {
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(150, 70, 20, 0.2);
-  background: rgba(18, 10, 3, 0.45);
-  overflow: hidden;
-}
-
-.char-border::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(160, 55, 10, 0.12));
-  pointer-events: none;
-}
 
 .c-corner {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border-color: rgba(180, 75, 20, 0.45);
-  border-style: solid;
-  border-width: 0;
-}
-
-.c-tl {
-  top: 6px;
-  left: 6px;
-  border-top-width: 1px;
-  border-left-width: 1px;
-}
-
-.c-tr {
-  top: 6px;
-  right: 6px;
-  border-top-width: 1px;
-  border-right-width: 1px;
-}
-
-.c-bl {
-  bottom: 6px;
-  left: 6px;
-  border-bottom-width: 1px;
-  border-left-width: 1px;
-}
-
-.c-br {
-  bottom: 6px;
-  right: 6px;
-  border-bottom-width: 1px;
-  border-right-width: 1px;
+  display: none;
 }
 
 .char-wrap {
   position: relative;
-  width: 220px;
-  height: 320px;
+  width: 280px;
+  height: 380px;
   overflow: visible !important;
   background: transparent;
 }
 
+
 .char-portal {
   position: absolute;
-  width: 260px;
-  height: 260px;
-  top: 30px;
-  left: 50%;
-  transform: translateX(-50%);
+  width: 500px; /* Размер картинки */
+  height: 500px;
+  top: 50%; /* Центрируем по вертикали */
+  left: 50%; /* Центрируем по горизонтали */
+  transform: translate(-50%, -50%); /* Сдвигаем на половину размера */
   z-index: 2;
-  pointer-events: none;
+
+  /* 👇 ДВИГАЙ КАРТИНКУ ЗДЕСЬ 👇 */
+  margin-top: -30px; /* Раскомментируй и меняй: минус = выше, плюс = ниже */
 }
 
-.char-border img {
+.char-portal img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 0 20px rgba(200, 100, 40, 0.4));
   object-position: bottom;
-  position: relative;
-  z-index: 2;
+  display: block !important;
+  filter: drop-shadow(0 0 30px rgba(200, 100, 40, 0.5));
 }
+
 
 /* ===== РАЗДЕЛИТЕЛЬ ===== */
 .divider {
@@ -869,7 +831,7 @@ footer::before {
 }
 
 /* ===================================================
-   СВЕТЛАЯ ТЕМА — УПРОЩЁННАЯ ЦВЕТОВАЯ СИСТЕМА
+   СВЕТЛАЯ ТЕМА
    =================================================== */
 
 body.light {
@@ -892,7 +854,6 @@ body.light .spark {
   background: #d48421;
 }
 
-/* Навигация */
 body.light nav {
   background: rgba(245, 235, 224, 0.92);
   border-bottom-color: rgba(141, 100, 44, 0.25);
@@ -936,7 +897,6 @@ body.light .theme-toggle::after {
   background: #cd9e50;
 }
 
-/* Карточки */
 body.light .plate {
   background: rgba(255, 253, 248, 0.7);
   border: 1px solid rgba(141, 100, 44, 0.25);
@@ -955,7 +915,6 @@ body.light .plate-val {
   color: #3c2209;
 }
 
-/* Hero */
 body.light .h-ornament {
   color: #8d642c;
 }
@@ -986,7 +945,6 @@ body.light .h-sub {
   color: #3c2209;
 }
 
-/* Кнопки */
 body.light .hbtn {
   border: 1px solid rgba(141, 100, 44, 0.45);
   background: rgba(255, 253, 248, 0.75);
@@ -999,26 +957,11 @@ body.light .hbtn:hover {
   color: #3c2209;
 }
 
-/* Персонаж */
-body.light .char-border {
-  border: 1px solid rgba(141, 100, 44, 0.25);
-  background: rgba(255, 253, 248, 0.45);
-}
 
-body.light .c-corner {
-  border-color: rgba(141, 100, 44, 0.35);
-}
-
-body.light .char-border img {
-  filter: drop-shadow(0 0 20px rgba(212, 132, 33, 0.25));
-}
-
-/* Разделитель */
 body.light .divider {
   background: linear-gradient(90deg, transparent, rgba(212, 132, 33, 0.25), transparent);
 }
 
-/* About */
 body.light .sec-label {
   color: #8d642c;
 }
@@ -1043,7 +986,6 @@ body.light .about-left {
   border-right-color: rgba(141, 100, 44, 0.2);
 }
 
-/* Статы */
 body.light .stat-lbl {
   color: #8d642c;
 }
@@ -1056,7 +998,6 @@ body.light .stat-fill {
   background: linear-gradient(90deg, #d48421, #cd9e50);
 }
 
-/* Платформы */
 body.light .platforms {
   border-top-color: rgba(141, 100, 44, 0.2);
 }
@@ -1083,7 +1024,6 @@ body.light .plat-handle {
   color: #8d642c;
 }
 
-/* Футер */
 body.light footer {
   border-top-color: rgba(141, 100, 44, 0.2);
   background: rgba(245, 235, 224, 0.5);
@@ -1101,7 +1041,6 @@ body.light .f-sig {
   color: #8d642c;
 }
 
-/* Мобильное меню */
 body.light .mobile-menu {
   background: #f5ebe0;
   border-left-color: rgba(141, 100, 44, 0.25);
@@ -1122,7 +1061,6 @@ body.light .mobile-live {
   color: #8d642c;
 }
 
-/* Лоадер */
 body.light .loader {
   background: #f5ebe0;
 }
@@ -1143,7 +1081,11 @@ body.light .loader-sub {
   }
 
   .hero-left {
-    display: none;
+    flex-direction: column;
+  }
+
+  .plate {
+    width: 100%;
   }
 
   .hero-content-cluster {
@@ -1152,6 +1094,12 @@ body.light .loader-sub {
     flex-direction: column;
     align-items: center;
     width: 100%;
+  }
+
+  .char-wrap {
+    width: 240px;
+    height: 340px;
+
   }
 }
 
@@ -1183,8 +1131,10 @@ body.light .loader-sub {
   }
 
   .hero-right {
-    justify-content: center;
-    margin-top: 30px;
+    display: flex;
+    justify-content: center; /* Центрируем */
+    align-items: flex-start;
+    position: relative;
   }
 
   .h-btns {
