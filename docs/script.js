@@ -1,7 +1,7 @@
 // ============================================================
 // IS_LIVE — поменяй на true перед стримом
 // ============================================================
-const IS_LIVE = false;
+const IS_LIVE = true;
 
 document.querySelectorAll('.live-dot').forEach(d => d.classList.toggle('online', IS_LIVE));
 document.querySelectorAll('.nav-live').forEach(el => {
@@ -9,6 +9,25 @@ document.querySelectorAll('.nav-live').forEach(el => {
     if (n.nodeType === 3 && n.textContent.trim()) n.textContent = IS_LIVE ? 'Live' : 'Offline'
   });
 });
+
+
+// ============================================================
+// ТЕМА — переключалка
+// ============================================================
+const savedTheme = localStorage.getItem('anri-theme') || 'dark';
+document.body.classList.add(savedTheme);
+document.documentElement.className = savedTheme;
+
+const themeToggle = document.getElementById('theme-toggle');
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const isLight = document.body.classList.contains('light');
+    const newTheme = isLight ? 'dark' : 'light';
+    document.body.classList.replace(isLight ? 'light' : 'dark', newTheme);
+    document.documentElement.className = newTheme;
+    localStorage.setItem('anri-theme', newTheme);
+  });
+}
 
 // ============================================================
 // ЛОАДЕР — пламя
@@ -110,3 +129,31 @@ document.querySelectorAll('a[href]').forEach(link => {
     }, 300);
   });
 });
+
+// ============================================================
+// ПЛАТФОРМЫ — редактируй этот список
+// ============================================================
+const PLATFORMS = [
+  {name: 'Twitch', handle: 'твой_ник', href: 'https://twitch.tv/', icon: 'twitch'},
+  {name: 'ВКонтакте', handle: 'твой_ник', href: '#', icon: 'vk'},
+  {name: 'Telegram', handle: 'твой_ник', href: '#', icon: 'telegram'},
+  {name: 'YouTube', handle: 'твой_ник', href: '#', icon: 'youtube'},
+  {name: 'Discord', handle: 'твой_ник', href: '#', icon: 'discord'},
+];
+
+const platGrid = document.getElementById('plat-grid');
+if (platGrid && typeof ICONS !== 'undefined') {
+  PLATFORMS.forEach(p => {
+    const a = document.createElement('a');
+    a.className = 'plat-card';
+    a.href = p.href;
+    if (p.href !== '#') a.target = '_blank';
+    a.innerHTML = `
+      <div class="plat-ico-wrap">${ICONS[p.icon] || ''}</div>
+      <div>
+        <div class="plat-name">${p.name}</div>
+        <div class="plat-handle">${p.handle}</div>
+      </div>`;
+    platGrid.appendChild(a);
+  });
+}

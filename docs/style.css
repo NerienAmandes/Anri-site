@@ -15,18 +15,18 @@ html.dark {
   color: #e8c880
 }
 
-/*
-html.light(
+html.light {
+  background: #f4efe1; /* Обновлено под пергамент */
+  color: #4a3528
+}
 
-)
-*/
 body {
   font-family: 'Cinzel', serif;
   font-weight: 800;
   font-size: 20px;
   overflow-x: hidden;
   background: #0d0805;
-  color: #e8c880;
+  color: #E0B95C;
   animation: pageIn .5s ease both;
 }
 
@@ -142,7 +142,7 @@ nav::after {
 
 .nav-logo {
   font-family: 'Cinzel Decorative', serif;
-  font-size: 18px;
+  font-size: 30px;
   font-weight: 700;
   color: #c8a050;
   letter-spacing: 4px;
@@ -155,15 +155,15 @@ nav::after {
 }
 
 .nav-links a {
-  font-size: 17px;
+  font-size: 20px;
   letter-spacing: 3px;
-  color: rgba(200, 160, 80, 0.4);
+  color: rgba(200, 160, 80, 0.72);
   text-decoration: none;
   transition: color .2s
 }
 
 .nav-links a:hover, .nav-links a.active {
-  color: rgba(220, 170, 80, 0.9)
+  color: rgba(240, 200, 100, 1)
 }
 
 .nav-right {
@@ -175,7 +175,7 @@ nav::after {
 .nav-live {
   font-size: 17px;
   letter-spacing: 3px;
-  color: rgba(200, 160, 80, 0.25);
+  color: rgba(200, 160, 80, 0.55);
   display: flex;
   align-items: center;
   gap: 6px
@@ -232,19 +232,60 @@ nav::after {
   transform: translateY(-7px) rotate(-45deg)
 }
 
+/* ===== ПЕРЕКЛЮЧАЛКА ТЕМЫ ===== */
+.theme-toggle {
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(180, 120, 40, 0.3);
+  background: rgba(30, 15, 5, 0.6);
+  cursor: pointer;
+  position: relative;
+  transition: background .3s;
+  flex-shrink: 0;
+}
+
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #c8a040;
+  transition: transform .3s;
+}
+
+body.light .theme-toggle::after {
+  transform: translateX(20px)
+}
+
+body.light .theme-toggle {
+  background: rgba(220, 180, 100, 0.15);
+  border-color: rgba(160, 110, 30, 0.35)
+}
+
+.toggle-icons {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px;
+  font-size: 9px;
+  pointer-events: none;
+}
+
 /* ===== ГЕРОЙ ===== */
 .hero {
   position: relative;
   z-index: 5;
   display: grid;
-  /* Оставляем твои колонки */
   grid-template-columns: 1fr 300px 1fr;
   min-height: 460px;
-
-  /* ИСПРАВЛЯЕМ ТУТ: */
-  align-items: start; /* Все блоки прижмутся к верхнему краю */
-
-  padding: 60px 48px; /* Увеличим верхний отступ, чтобы не липло к наву */
+  align-items: start;
+  padding: 60px 48px;
   max-width: 1300px;
   margin: 0 auto;
   width: 100%;
@@ -282,7 +323,7 @@ nav::after {
 .plate-key {
   font-size: 11px;
   letter-spacing: 4px;
-  color: rgba(180, 100, 40, 0.45);
+  color: rgba(200, 130, 60, 0.75);
   margin-bottom: 5px;
   text-transform: uppercase
 }
@@ -290,7 +331,7 @@ nav::after {
 .plate-val {
   font-size: 17px;
   letter-spacing: 1px;
-  color: rgba(230, 195, 140, 0.8)
+  color: rgba(240, 210, 160, 0.95)
 }
 
 .eye-g {
@@ -307,19 +348,19 @@ nav::after {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 0 20px; /* Убери 40px сверху, оставь 0 */
+  padding: 0 20px;
 }
 
 .h-ornament {
   font-size: 12px;
   letter-spacing: 8px;
-  color: rgba(180, 80, 30, 0.28)
+  color: rgba(200, 110, 50, 0.5)
 }
 
 .h-tag {
   font-size: 17px;
   letter-spacing: 5px;
-  color: rgba(200, 120, 50, 0.5)
+  color: rgba(210, 140, 65, 0.75)
 }
 
 .h-name {
@@ -336,7 +377,7 @@ nav::after {
   font-family: 'Cinzel', serif;
   font-size: 17px;
   letter-spacing: 6px;
-  color: rgba(200, 140, 60, 0.4)
+  color: rgba(210, 160, 80, 0.65)
 }
 
 .h-divider {
@@ -363,7 +404,7 @@ nav::after {
 
 .h-divider span {
   font-size: 10px;
-  color: rgba(200, 100, 40, 0.3)
+  color: rgba(210, 120, 55, 0.55)
 }
 
 .h-sub {
@@ -371,17 +412,16 @@ nav::after {
   font-style: italic;
   font-size: 20px;
   text-align: center;
-  color: rgba(220, 180, 110, 0.45);
+  color: rgba(230, 195, 140, 0.72);
   line-height: 1.9;
   max-width: 260px
 }
 
-/* Двигаем ВСЮ пачку контента целиком */
 .hero-content-cluster {
   display: flex;
   flex-direction: column;
-  align-items: center; /* Текст внутри пачки будет по центру */
-  margin-left: 180px; /* Вот тут двигай всю группу вправо/влево */
+  align-items: center;
+  margin-left: 180px;
 }
 
 .h-btns {
@@ -392,11 +432,11 @@ nav::after {
 
 .hbtn {
   padding: 11px 24px;
-  border: 1px solid rgba(180, 140, 40, 0.45);
+  border: 1px solid rgba(200, 160, 60, 0.6);
   background: rgba(30, 18, 5, 0.6);
-  color: #c8a040;
+  color: #d4b050;
   font-family: 'Cinzel', serif;
-  font-size: 14px;
+  font-size: 17px;
   letter-spacing: 3px;
   cursor: pointer;
   transition: all .25s;
@@ -405,8 +445,8 @@ nav::after {
 }
 
 .hbtn:hover {
-  border-color: rgba(220, 170, 60, 0.7);
-  color: #e8c060;
+  border-color: rgba(240, 190, 70, 0.85);
+  color: #f0d070;
   background: rgba(80, 50, 5, 0.4)
 }
 
@@ -414,7 +454,6 @@ nav::after {
   display: flex;
   justify-content: flex-end
 }
-
 
 .char-border {
   position: absolute;
@@ -471,68 +510,32 @@ nav::after {
 
 .char-wrap {
   position: relative;
-  width: 220px; /* Твоя базовая ширина */
-  height: 320px; /* Твоя базовая высота */
-
-  /* Добавь это, чтобы картинка могла вылезать за пределы */
+  width: 220px;
+  height: 320px;
   overflow: visible !important;
-
-  background: transparent; /* Убери заливку фона у этого блока, если она есть */
+  background: transparent;
 }
 
 .char-portal {
   position: absolute;
-  /* Размеры больше контейнера */
-  width: 260px; /* Увеличили на 40px */
-  height: 260px; /* Делаем квадрат, как сама картинка */
-
-  /* Центрирование и сдвиг */
-  top: 30px; /* Сдвигаем вниз от верхнего края рамки, чтобы уголки были видны */
+  width: 260px;
+  height: 260px;
+  top: 30px;
   left: 50%;
-  transform: translateX(-50%); /* Центрируем по горизонтали */
-
-  z-index: 2; /* Картинка поверх уголков */
-  pointer-events: none; /* Чтобы можно было кликать сквозь картинку, если нужно */
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
 }
 
 .char-border img {
   width: 100%;
   height: 100%;
-  object-fit: contain; /* Сохраняем пропорции, не сжимаем */
-  display: block; /* Убери display:none! */
-  filter: drop-shadow(0 0 20px rgba(200, 100, 40, 0.4)); /* Легкое фэнтези-свечение */
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 20px rgba(200, 100, 40, 0.4));
   object-position: bottom;
   position: relative;
   z-index: 2
-}
-
-.char-ph {
-  display: none !important;
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  z-index: 2
-}
-
-.char-ph-icon {
-  font-size: 40px;
-  opacity: .35
-}
-
-.char-ph-txt {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: rgba(180, 120, 50, 0.3)
-}
-
-.char-ph-rune {
-  font-size: 11px;
-  color: rgba(180, 80, 30, 0.2);
-  letter-spacing: 5px
 }
 
 /* ===== РАЗДЕЛИТЕЛЬ ===== */
@@ -548,7 +551,7 @@ nav::after {
   position: relative;
   z-index: 5;
   display: grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   max-width: 1300px;
   margin: 0 auto;
   width: 100%;
@@ -566,7 +569,7 @@ nav::after {
 .sec-label {
   font-size: 20px;
   letter-spacing: 8px;
-  color: rgba(180, 100, 40, 0.45);
+  color: rgba(200, 120, 50, 0.7);
   margin-bottom: 20px;
   display: flex;
   align-items: center;
@@ -591,12 +594,12 @@ nav::after {
 .about-body {
   font-family: 'EB Garamond', serif;
   font-size: 18px;
-  color: rgba(220, 180, 110, 0.55);
+  color: rgba(230, 190, 125, 0.78);
   line-height: 2
 }
 
 .about-body strong {
-  color: rgba(220, 180, 110, 0.8);
+  color: rgba(240, 205, 145, 0.95);
   font-weight: 400
 }
 
@@ -617,7 +620,7 @@ nav::after {
   justify-content: space-between;
   font-size: 17px;
   letter-spacing: 2px;
-  color: rgba(200, 160, 80, 0.5)
+  color: rgba(215, 175, 95, 0.75)
 }
 
 .stat-bar {
@@ -646,7 +649,7 @@ nav::after {
 
 .plat-grid {
   display: grid;
-  grid-template-columns:repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px
 }
 
@@ -677,16 +680,16 @@ nav::after {
 }
 
 .plat-name {
-  font-size: 15px;
+  font-size: 18px;
   letter-spacing: 2px;
-  color: rgba(220, 175, 90, 0.75);
+  color: rgba(230, 185, 100, 0.9);
   margin-bottom: 3px
 }
 
 .plat-handle {
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 2px;
-  color: rgba(180, 120, 50, 0.35)
+  color: rgba(195, 140, 70, 0.6)
 }
 
 /* ===== ФУТЕР ===== */
@@ -714,13 +717,13 @@ footer::before {
 .f-copy {
   font-size: 17px;
   letter-spacing: 3px;
-  color: rgba(180, 120, 50, 0.25)
+  color: rgba(190, 140, 65, 0.5)
 }
 
 .f-sig {
   font-size: 17px;
   letter-spacing: 4px;
-  color: rgba(200, 100, 40, 0.25)
+  color: rgba(210, 115, 50, 0.5)
 }
 
 /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
@@ -764,25 +767,11 @@ footer::before {
   font-family: 'Cinzel', serif;
   font-size: 14px;
   letter-spacing: 3px;
-  color: rgba(200, 160, 80, 0.4);
+  color: rgba(210, 170, 90, 0.7);
   text-decoration: none;
   padding: 14px 0;
   border-bottom: 1px solid rgba(160, 80, 20, 0.1);
   transition: color .2s
-}
-
-.mobile-menu a:hover, .mobile-menu a.active {
-  color: #c8a050
-}
-
-.mobile-live {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: rgba(200, 160, 80, 0.25)
 }
 
 /* ===== ЛОАДЕР ===== */
@@ -809,36 +798,142 @@ footer::before {
   display: none
 }
 
-.loader-flame {
-  animation: flicker 1s ease-in-out infinite
+/* ===== СВЕТЛАЯ ТЕМА (ЗОЛОТОЙ ПЕРГАМЕНТ) ===== */
+body.light {
+  background: #f4efe1;
+  color: #4a3528;
 }
 
-@keyframes flicker {
-  0%, 100% {
-    transform: scale(1);
-    opacity: .8
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 1
-  }
+body.light .bg-scene {
+  background: radial-gradient(ellipse at 50% 110%, rgba(224, 185, 92, 0.25) 0%, transparent 55%),
+  linear-gradient(180deg, #f9f5eb 0%, #f4efe1 50%, #efe9d9 100%);
 }
 
-.loader-name {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: 18px;
-  letter-spacing: 6px;
-  color: rgba(200, 140, 50, 0.5)
+body.light .bg-temple-wrap {
+  opacity: .05;
+  filter: sepia(1) brightness(0.6);
 }
 
-.loader-sub {
-  font-size: 9px;
-  letter-spacing: 4px;
-  color: rgba(180, 100, 30, 0.3);
-  text-transform: uppercase
+body.light .spark {
+  background: #855B31;
 }
 
-/* Планшеты (до 900px) */
+body.light nav {
+  border-bottom-color: rgba(133, 91, 49, 0.15);
+  background: rgba(244, 239, 225, 0.9);
+}
+
+body.light .nav-logo {
+  color: #855B31;
+}
+
+body.light .nav-links a {
+  color: rgba(133, 91, 49, 0.7);
+}
+
+body.light .nav-links a:hover, body.light .nav-links a.active {
+  color: #2a1a08;
+}
+
+body.light .nav-live {
+  color: rgba(133, 91, 49, 0.6);
+}
+
+body.light .plate {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(224, 185, 92, 0.3);
+  border-left: 3px solid #E0B95C;
+}
+
+body.light .plate-key {
+  color: #855B31;
+}
+
+body.light .plate-val {
+  color: #2a1a08;
+}
+
+body.light .h-ornament {
+  color: rgba(133, 91, 49, 0.4);
+}
+
+body.light .h-tag {
+  color: #855B31;
+}
+
+body.light .h-name {
+  color: #855B31;
+  text-shadow: 2px 2px 0px rgba(224, 185, 92, 0.2);
+}
+
+body.light .h-name-sub {
+  color: rgba(133, 91, 49, 0.7);
+}
+
+body.light .h-sub {
+  color: #5d4637;
+}
+
+body.light .hbtn {
+  background: #855B31;
+  color: #f4efe1;
+  border: 1px solid #855B31;
+}
+
+body.light .hbtn:hover {
+  background: #E0B95C;
+  color: #4a3528;
+  border-color: #E0B95C;
+}
+
+body.light .char-border {
+  border-color: #E0B95C;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+body.light .sec-label {
+  color: #855B31;
+}
+
+body.light .about-title {
+  color: #855B31;
+}
+
+body.light .about-body {
+  color: #4a3528;
+}
+
+body.light .stat-lbl {
+  color: #855B31;
+}
+
+body.light .stat-fill {
+  background: linear-gradient(90deg, #855B31, #E0B95C);
+}
+
+body.light .plat-card {
+  background: rgba(255, 255, 255, 0.4);
+  border-color: rgba(224, 185, 92, 0.3);
+}
+
+body.light .plat-card:hover {
+  background: rgba(224, 185, 92, 0.1);
+  border-color: #E0B95C;
+}
+
+body.light .plat-name {
+  color: #2a1a08;
+}
+
+body.light .plat-handle {
+  color: #855B31;
+}
+
+body.light .loader {
+  background: #f4efe1;
+}
+
+/* ===== АДАПТИВ ===== */
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
@@ -846,10 +941,9 @@ footer::before {
   }
 
   .hero-left {
-    display: none;
+    display: none
   }
 
-  /* Исправленное название класса и принудительный сброс */
   .hero-content-cluster {
     margin-left: 0 !important;
     display: flex;
@@ -859,22 +953,21 @@ footer::before {
   }
 }
 
-/* Телефоны (до 768px) */
 @media (max-width: 768px) {
   .nav-links {
-    display: none;
+    display: none
   }
 
   .burger {
-    display: flex !important;
+    display: flex !important
   }
 
   .mobile-overlay {
-    display: block;
+    display: block
   }
 
   nav {
-    padding: 16px 24px;
+    padding: 16px 24px
   }
 
   .hero {
@@ -882,7 +975,6 @@ footer::before {
     padding: 40px 24px;
   }
 
-  /* Гарантируем, что обертка текста стоит ровно по центру */
   .hero-content-cluster {
     margin-left: 0 !important;
     width: 100%;
@@ -893,12 +985,11 @@ footer::before {
     margin-top: 30px;
   }
 
-  /* Кнопки теперь одна под другой — так удобнее нажимать пальцем */
   .h-btns {
     flex-direction: column;
     width: 100%;
     max-width: 280px;
-    margin-left: 0 !important; /* Убираем любые сдвиги у кнопок */
+    margin-left: 0 !important;
     gap: 12px;
   }
 
@@ -908,7 +999,7 @@ footer::before {
   }
 
   .about {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr
   }
 
   .about-left {
@@ -918,32 +1009,31 @@ footer::before {
   }
 
   .about-right {
-    padding: 32px 24px;
+    padding: 32px 24px
   }
 
   .platforms {
-    padding: 28px 24px;
+    padding: 28px 24px
   }
 
   .plat-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr
   }
 
   footer {
     padding: 18px 24px;
     flex-direction: column;
-    gap: 8px;
+    gap: 8px
   }
 }
 
-/* Совсем маленькие экраны (до 480px) */
 @media (max-width: 480px) {
   .plat-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr
   }
 
   .h-name {
-    font-size: 38px; /* Еще чуть меньше, чтобы не ломало строку */
-    letter-spacing: 4px;
+    font-size: 38px;
+    letter-spacing: 4px
   }
 }

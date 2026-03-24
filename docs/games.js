@@ -17,7 +17,7 @@ CATS.forEach(cat => {
   section.className = 'games-section';
   const head = document.createElement('div');
   head.className = 'section-head';
-  head.innerHTML = `<span class="section-icon">${cat.icon}</span><span class="section-name">${cat.label}</span><span class="section-line"></span><span class="section-count">${games.length}</span>`;
+  head.innerHTML = `<span class="section-icon">${cat.icon}</span><span class="section-name">${cat.label}</span><span class="section-line"></span>`;
   const grid = document.createElement('div');
   grid.className = 'games-grid';
   games.forEach(g => {

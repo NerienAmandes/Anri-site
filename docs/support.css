@@ -8,7 +8,7 @@
 
 .support-layout {
   display: grid;
-  grid-template-columns:1fr 320px;
+  grid-template-columns: 1fr 320px;
   gap: 56px;
   align-items: start
 }
@@ -16,15 +16,16 @@
 .page-title {
   font-family: 'Cinzel Decorative', serif;
   font-size: 48px;
-  color: #d4a850;
+  color: #e8c060;
   margin-bottom: 16px
 }
 
+/* ТЁМНАЯ: было 0.45 → 0.72 */
 .support-desc {
   font-family: 'EB Garamond', serif;
   font-style: italic;
   font-size: 17px;
-  color: rgba(220, 180, 110, 0.45);
+  color: rgba(230, 195, 140, 0.72);
   line-height: 1.9;
   margin-bottom: 28px;
   max-width: 400px
@@ -50,38 +51,42 @@
   background: linear-gradient(90deg, rgba(200, 80, 20, 0.2), transparent)
 }
 
+/* ТЁМНАЯ: было 0.5 → 0.78 */
 .card-icon {
   font-size: 18px;
-  color: rgba(200, 130, 50, 0.5);
+  color: rgba(210, 145, 60, 0.78);
   flex-shrink: 0;
   margin-top: 2px
 }
 
+/* ТЁМНАЯ: было 0.75 → 0.92 */
 .card-title {
-  font-size: 15px;
+  font-size: 18px;
   letter-spacing: 2px;
-  color: rgba(220, 175, 90, 0.75);
+  color: rgba(235, 190, 100, 0.92);
   margin-bottom: 4px
 }
 
+/* ТЁМНАЯ: было 0.35 → 0.65 */
 .card-desc {
   font-family: 'EB Garamond', serif;
   font-style: italic;
-  font-size: 14px;
-  color: rgba(200, 160, 80, 0.35);
+  font-size: 17px;
+  color: rgba(215, 175, 100, 0.65);
   margin-bottom: 12px;
   line-height: 1.6
 }
 
+/* ТЁМНАЯ: было 0.35 → 0.65 */
 .support-note {
   display: flex;
   gap: 10px;
   padding: 14px 18px;
-  border: 1px solid rgba(160, 80, 20, 0.1);
+  border: 1px solid rgba(160, 80, 20, 0.18);
   font-family: 'EB Garamond', serif;
   font-style: italic;
   font-size: 14px;
-  color: rgba(180, 130, 50, 0.35);
+  color: rgba(210, 165, 80, 0.65);
   line-height: 1.7;
   background: rgba(15, 8, 2, 0.4)
 }
@@ -90,11 +95,12 @@
   padding-top: 80px
 }
 
+/* ТЁМНАЯ: было 0.4 → 0.68 */
 .ways-label {
   font-size: 10px;
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: rgba(180, 100, 40, 0.4);
+  color: rgba(210, 125, 55, 0.68);
   margin-bottom: 16px;
   display: flex;
   align-items: center;
@@ -119,40 +125,44 @@
   display: flex;
   gap: 12px;
   padding: 12px 0;
-  border-bottom: 1px solid rgba(160, 80, 20, 0.08)
+  border-bottom: 1px solid rgba(160, 80, 20, 0.1)
 }
 
 .way-item:last-child {
   border-bottom: none
 }
 
+/* ТЁМНАЯ: было 0.4 → 0.7 */
 .way-icon {
   font-size: 13px;
-  color: rgba(200, 130, 50, 0.4);
+  color: rgba(210, 145, 60, 0.7);
   flex-shrink: 0;
   margin-top: 2px
 }
 
+/* ТЁМНАЯ: было 0.65 → 0.88 */
 .way-title {
   font-size: 14px;
   letter-spacing: 1px;
-  color: rgba(220, 175, 90, 0.65);
+  color: rgba(235, 190, 100, 0.88);
   margin-bottom: 3px
 }
 
+/* ТЁМНАЯ: было 0.35 → 0.62 */
 .way-desc {
   font-family: 'EB Garamond', serif;
   font-style: italic;
   font-size: 13px;
-  color: rgba(180, 130, 50, 0.35);
+  color: rgba(210, 160, 80, 0.62);
   line-height: 1.6
 }
 
+/* ТЁМНАЯ: было 0.35 → 0.62 */
 .socials-label {
   font-size: 10px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: rgba(180, 100, 40, 0.35);
+  color: rgba(210, 125, 55, 0.62);
   margin-bottom: 10px
 }
 
@@ -162,25 +172,97 @@
   flex-wrap: wrap
 }
 
+/* ТЁМНАЯ: было 0.45 → 0.72 */
 .social-pill {
   padding: 7px 14px;
-  border: 1px solid rgba(160, 80, 20, 0.18);
+  border: 1px solid rgba(160, 80, 20, 0.25);
   font-family: 'Cinzel', serif;
   font-size: 10px;
   letter-spacing: 2px;
-  color: rgba(200, 150, 60, 0.45);
+  color: rgba(215, 165, 75, 0.72);
   text-decoration: none;
   transition: all .2s
 }
 
 .social-pill:hover {
-  border-color: rgba(200, 110, 30, 0.45);
-  color: rgba(220, 170, 70, 0.8)
+  border-color: rgba(210, 120, 40, 0.55);
+  color: rgba(240, 190, 85, 0.92)
+}
+
+/* ===== СВЕТЛАЯ ТЕМА ===== */
+
+body.light .page-title {
+  color: #4a2402
+}
+
+body.light .support-desc {
+  color: rgba(60, 25, 4, 0.75)
+}
+
+body.light .support-card {
+  border-color: rgba(150, 80, 18, 0.22);
+  background: rgba(200, 160, 110, 0.12)
+}
+
+body.light .support-card::before {
+  background: linear-gradient(90deg, rgba(170, 80, 15, 0.15), transparent)
+}
+
+body.light .card-icon {
+  color: rgba(140, 70, 12, 0.78)
+}
+
+body.light .card-title {
+  color: rgba(45, 18, 3, 0.92)
+}
+
+body.light .card-desc {
+  color: rgba(80, 35, 6, 0.72)
+}
+
+body.light .support-note {
+  border-color: rgba(150, 80, 18, 0.22);
+  background: rgba(210, 175, 125, 0.14);
+  color: rgba(70, 30, 5, 0.75)
+}
+
+body.light .ways-label {
+  color: rgba(110, 55, 10, 0.72)
+}
+
+body.light .way-item {
+  border-bottom-color: rgba(160, 80, 20, 0.12)
+}
+
+body.light .way-icon {
+  color: rgba(130, 65, 10, 0.72)
+}
+
+body.light .way-title {
+  color: rgba(45, 18, 3, 0.9)
+}
+
+body.light .way-desc {
+  color: rgba(80, 35, 6, 0.72)
+}
+
+body.light .socials-label {
+  color: rgba(110, 55, 10, 0.65)
+}
+
+body.light .social-pill {
+  border-color: rgba(150, 80, 18, 0.25);
+  color: rgba(80, 35, 6, 0.72)
+}
+
+body.light .social-pill:hover {
+  border-color: rgba(150, 80, 18, 0.5);
+  color: rgba(45, 18, 3, 0.92)
 }
 
 @media (max-width: 720px) {
   .support-layout {
-    grid-template-columns:1fr;
+    grid-template-columns: 1fr;
     gap: 36px
   }
 

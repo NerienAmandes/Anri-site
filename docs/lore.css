@@ -10,25 +10,27 @@
   margin-bottom: 44px
 }
 
+/* ТЁМНАЯ: было 0.4 → 0.65 */
 .lore-stamp {
   font-size: 11px;
   letter-spacing: 6px;
-  color: rgba(200, 80, 20, 0.4);
+  color: rgba(215, 100, 30, 0.65);
   margin-bottom: 12px
 }
 
 .page-title {
   font-family: 'Cinzel Decorative', serif;
   font-size: 48px;
-  color: #d4a850;
+  color: #e8c060;
   margin-bottom: 12px
 }
 
+/* ТЁМНАЯ: было 0.45 → 0.72 */
 .page-sub {
   font-family: 'EB Garamond', serif;
   font-style: italic;
   font-size: 17px;
-  color: rgba(220, 180, 110, 0.45);
+  color: rgba(230, 195, 140, 0.72);
   line-height: 1.8
 }
 
@@ -40,7 +42,7 @@
 
 .lore-block {
   padding: 22px 24px;
-  border: 1px solid rgba(160, 80, 20, 0.18);
+  border: 1px solid rgba(160, 80, 20, 0.2);
   background: rgba(20, 12, 3, 0.6);
   position: relative
 }
@@ -56,22 +58,59 @@
 }
 
 .lore-block.redacted {
-  border-color: rgba(200, 80, 20, 0.25)
+  border-color: rgba(200, 80, 20, 0.3)
 }
 
+/* ТЁМНАЯ: было 0.45 → 0.72 */
 .lore-block-label {
   font-size: 10px;
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: rgba(180, 100, 40, 0.45);
+  color: rgba(210, 125, 55, 0.72);
   margin-bottom: 10px
 }
 
+/* ТЁМНАЯ: было 0.5 → 0.78 */
 .lore-block-text {
   font-family: 'EB Garamond', serif;
   font-size: 17px;
-  color: rgba(220, 180, 110, 0.5);
+  color: rgba(235, 195, 130, 0.78);
   line-height: 1.9
+}
+
+/* ===== СВЕТЛАЯ ТЕМА ===== */
+
+body.light .lore-stamp {
+  color: rgba(160, 65, 12, 0.68)
+}
+
+body.light .page-title {
+  color: #4a2402
+}
+
+body.light .page-sub {
+  color: rgba(60, 25, 4, 0.75)
+}
+
+body.light .lore-block {
+  border-color: rgba(150, 80, 18, 0.22);
+  background: rgba(200, 160, 110, 0.1)
+}
+
+body.light .lore-block::before {
+  background: linear-gradient(90deg, rgba(170, 80, 15, 0.15), transparent)
+}
+
+body.light .lore-block.redacted {
+  border-color: rgba(180, 70, 12, 0.32)
+}
+
+body.light .lore-block-label {
+  color: rgba(110, 55, 10, 0.75)
+}
+
+body.light .lore-block-text {
+  color: rgba(50, 20, 3, 0.85)
 }
 
 @media (max-width: 600px) {
