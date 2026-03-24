@@ -1,44 +1,50 @@
+/* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
 .page-main {
   position: relative;
   z-index: 5;
   max-width: 960px;
   margin: 0 auto;
-  padding: 52px 48px 80px
+  padding: 60px 56px 100px;
 }
 
 .support-layout {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: 1fr 340px;
   gap: 56px;
-  align-items: start
+  align-items: start;
 }
 
+/* ===== ЗАГОЛОВОК И ОПИСАНИЕ ===== */
 .page-title {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: 48px;
+  font-family: 'Cinzel', serif;
+  font-size: 52px;
+  font-weight: 900;
   color: #e8c060;
-  margin-bottom: 16px
+  margin-bottom: 16px;
+  letter-spacing: 3px;
 }
 
-/* ТЁМНАЯ: было 0.45 → 0.72 */
 .support-desc {
-  font-family: 'EB Garamond', serif;
+  font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 17px;
-  color: rgba(230, 195, 140, 0.72);
-  line-height: 1.9;
+  font-size: 20px;
+  font-weight: 400;
+  color: rgba(230, 195, 140, 0.85);
+  line-height: 1.8;
   margin-bottom: 28px;
-  max-width: 400px
+  max-width: 460px;
 }
 
+/* ===== КАРТОЧКИ (ОБЩИЙ СТИЛЬ) ===== */
 .support-card {
   display: flex;
-  gap: 16px;
-  padding: 20px;
-  border: 1px solid rgba(160, 80, 20, 0.18);
-  background: rgba(20, 12, 3, 0.6);
-  margin-bottom: 12px;
-  position: relative
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 24px;
+  border: 2px solid rgba(160, 80, 20, 0.3);
+  background: rgba(20, 12, 3, 0.65);
+  margin-bottom: 14px;
+  position: relative;
 }
 
 .support-card::before {
@@ -47,234 +53,388 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(200, 80, 20, 0.2), transparent)
+  height: 2px;
+  background: linear-gradient(90deg, rgba(200, 80, 20, 0.4), transparent);
 }
 
-/* ТЁМНАЯ: было 0.5 → 0.78 */
 .card-icon {
   font-size: 18px;
-  color: rgba(210, 145, 60, 0.78);
+  color: rgba(210, 145, 60, 0.9);
   flex-shrink: 0;
-  margin-top: 2px
+  line-height: 1;
+  margin-top: 2px;
 }
 
-/* ТЁМНАЯ: было 0.75 → 0.92 */
 .card-title {
-  font-size: 18px;
-  letter-spacing: 2px;
-  color: rgba(235, 190, 100, 0.92);
-  margin-bottom: 4px
+  font-family: 'Cinzel', serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(235, 190, 100, 0.95);
+  margin-bottom: 4px;
+  line-height: 1.3;
 }
 
-/* ТЁМНАЯ: было 0.35 → 0.65 */
 .card-desc {
-  font-family: 'EB Garamond', serif;
+  font-family: 'Cormorant Garamond', serif;
   font-style: italic;
   font-size: 17px;
-  color: rgba(215, 175, 100, 0.65);
-  margin-bottom: 12px;
-  line-height: 1.6
+  font-weight: 400;
+  color: rgba(215, 175, 100, 0.85);
+  line-height: 1.5;
 }
 
-/* ТЁМНАЯ: было 0.35 → 0.65 */
+/* ===== КНОПКИ (УВЕЛИЧЕННЫЕ) ===== */
+.hbtn {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 13px 30px;
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: 2px solid rgba(200, 160, 60, 0.6);
+  background: rgba(30, 18, 5, 0.6);
+  color: #d4b050;
+  cursor: pointer;
+  transition: all .25s;
+  text-decoration: none;
+  text-align: center;
+}
+
+.hbtn:hover {
+  border-color: rgba(240, 190, 70, 0.85);
+  color: #f0d070;
+  background: rgba(80, 50, 5, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ===== КОМПАКТНЫЕ КАРТОЧКИ ===== */
+.support-card.compact {
+  padding: 18px 22px;
+}
+
+.support-card.compact .card-title {
+  font-size: 18px;
+}
+
+.support-card.compact .card-desc {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.support-card.compact .hbtn {
+  padding: 11px 26px;
+  font-size: 15px;
+}
+
+/* ===== ПРИМЕЧАНИЕ (БОЛЬШЕ ТЕКСТ) ===== */
 .support-note {
   display: flex;
-  gap: 10px;
-  padding: 14px 18px;
-  border: 1px solid rgba(160, 80, 20, 0.18);
-  font-family: 'EB Garamond', serif;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 24px;
+  border: 2px solid rgba(160, 80, 20, 0.3);
+  font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 14px;
-  color: rgba(210, 165, 80, 0.65);
-  line-height: 1.7;
-  background: rgba(15, 8, 2, 0.4)
+  font-size: 18px; /* УВЕЛИЧЕНО с 16px */
+  font-weight: 400;
+  color: rgba(210, 165, 80, 0.85);
+  line-height: 1.8;
+  background: rgba(15, 8, 2, 0.5);
+  margin-top: 8px;
 }
 
+.support-note::before {
+  content: '✦';
+  flex-shrink: 0;
+  color: rgba(210, 145, 60, 0.7);
+  font-size: 20px;
+  margin-top: 2px;
+}
+
+/* ===== ПРАВАЯ КОЛОНКА ===== */
 .support-right {
-  padding-top: 80px
+  padding-top: 70px;
 }
 
-/* ТЁМНАЯ: было 0.4 → 0.68 */
 .ways-label {
-  font-size: 10px;
-  letter-spacing: 4px;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  color: rgba(210, 125, 55, 0.68);
-  margin-bottom: 16px;
+  color: rgba(210, 125, 55, 0.85);
+  margin-bottom: 18px;
   display: flex;
   align-items: center;
-  gap: 8px
+  gap: 10px;
+  margin-top: 26px; /* Убрал верхний отступ */
 }
 
 .ways-label::after {
   content: '';
   flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(160, 80, 20, 0.2), transparent)
+  height: 2px;
+  background: linear-gradient(90deg, rgba(160, 80, 20, 0.35), transparent);
 }
 
 .ways-list {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin-bottom: 28px
+  gap: 4px;
+  margin-bottom: 32px;
 }
 
 .way-item {
   display: flex;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(160, 80, 20, 0.1)
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 0;
+  border-bottom: 2px solid rgba(160, 80, 20, 0.25);
 }
 
 .way-item:last-child {
-  border-bottom: none
+  border-bottom: none;
 }
 
-/* ТЁМНАЯ: было 0.4 → 0.7 */
 .way-icon {
-  font-size: 13px;
-  color: rgba(210, 145, 60, 0.7);
-  flex-shrink: 0;
-  margin-top: 2px
-}
-
-/* ТЁМНАЯ: было 0.65 → 0.88 */
-.way-title {
   font-size: 14px;
+  color: rgba(210, 145, 60, 0.85);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.way-title {
+  font-family: 'Cinzel', serif;
+  font-size: 18px; /* УВЕЛИЧЕНО с 16px */
+  font-weight: 700;
   letter-spacing: 1px;
-  color: rgba(235, 190, 100, 0.88);
-  margin-bottom: 3px
+  color: rgba(235, 190, 100, 0.95);
+  margin-bottom: 4px;
 }
 
-/* ТЁМНАЯ: было 0.35 → 0.62 */
 .way-desc {
-  font-family: 'EB Garamond', serif;
+  font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 13px;
-  color: rgba(210, 160, 80, 0.62);
-  line-height: 1.6
+  font-size: 17px; /* УВЕЛИЧЕНО с 16px */
+  font-weight: 400;
+  color: rgba(210, 160, 80, 0.8);
+  line-height: 1.6;
 }
 
-/* ТЁМНАЯ: было 0.35 → 0.62 */
+/* ===== СОЦСЕТИ (В ОДНУ ЛИНИЮ) ===== */
 .socials-label {
-  font-size: 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: rgba(210, 125, 55, 0.62);
-  margin-bottom: 10px
+  color: rgba(210, 125, 55, 0.8);
+  margin-bottom: 14px;
 }
 
 .socials-row {
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap
+  gap: 10px;
+  flex-wrap: nowrap; /* ВСЕ В ОДНУ ЛИНИЮ */
 }
 
-/* ТЁМНАЯ: было 0.45 → 0.72 */
 .social-pill {
-  padding: 7px 14px;
-  border: 1px solid rgba(160, 80, 20, 0.25);
+  padding: 10px 20px;
+  border: 2px solid rgba(160, 80, 20, 0.4);
   font-family: 'Cinzel', serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: rgba(215, 165, 75, 0.72);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(215, 165, 75, 0.85);
   text-decoration: none;
-  transition: all .2s
+  transition: all .2s;
+  white-space: nowrap; /* Текст не переносится */
 }
 
 .social-pill:hover {
-  border-color: rgba(210, 120, 40, 0.55);
-  color: rgba(240, 190, 85, 0.92)
+  border-color: rgba(210, 120, 40, 0.7);
+  color: rgba(240, 190, 85, 0.95);
+  background: rgba(200, 100, 40, 0.15);
+  transform: translateY(-2px);
 }
 
-/* ===== СВЕТЛАЯ ТЕМА ===== */
+/* ===================================================
+   СВЕТЛАЯ ТЕМА
+   =================================================== */
 
 body.light .page-title {
-  color: #4a2402
+  color: #3c2209;
 }
 
 body.light .support-desc {
-  color: rgba(60, 25, 4, 0.75)
+  color: rgba(60, 34, 9, 0.9);
 }
 
 body.light .support-card {
-  border-color: rgba(150, 80, 18, 0.22);
-  background: rgba(200, 160, 110, 0.12)
+  border-color: rgba(141, 100, 44, 0.4);
+  background: rgba(255, 253, 248, 0.75);
+}
+
+body.light .support-card.compact {
+  background: rgba(255, 253, 248, 0.65);
 }
 
 body.light .support-card::before {
-  background: linear-gradient(90deg, rgba(170, 80, 15, 0.15), transparent)
+  background: linear-gradient(90deg, rgba(212, 132, 33, 0.35), transparent);
 }
 
 body.light .card-icon {
-  color: rgba(140, 70, 12, 0.78)
+  color: #8d642c;
 }
 
 body.light .card-title {
-  color: rgba(45, 18, 3, 0.92)
+  color: #3c2209;
 }
 
 body.light .card-desc {
-  color: rgba(80, 35, 6, 0.72)
+  color: rgba(60, 34, 9, 0.85);
+}
+
+body.light .hbtn {
+  border-color: rgba(141, 100, 44, 0.5);
+  background: rgba(255, 253, 248, 0.9);
+  color: #3c2209;
+}
+
+body.light .hbtn:hover {
+  border-color: rgba(212, 132, 33, 0.7);
+  background: rgba(245, 235, 224, 0.95);
+  color: #3c2209;
 }
 
 body.light .support-note {
-  border-color: rgba(150, 80, 18, 0.22);
-  background: rgba(210, 175, 125, 0.14);
-  color: rgba(70, 30, 5, 0.75)
+  border-color: rgba(141, 100, 44, 0.35);
+  background: rgba(245, 235, 224, 0.7);
+  color: rgba(60, 34, 9, 0.9);
+  font-size: 18px; /* УВЕЛИЧЕНО */
+}
+
+body.light .support-note::before {
+  color: #8d642c;
 }
 
 body.light .ways-label {
-  color: rgba(110, 55, 10, 0.72)
+  color: #8d642c;
+}
+
+body.light .ways-label::after {
+  background: linear-gradient(90deg, rgba(141, 100, 44, 0.35), transparent);
 }
 
 body.light .way-item {
-  border-bottom-color: rgba(160, 80, 20, 0.12)
+  border-bottom-color: rgba(141, 100, 44, 0.3);
 }
 
 body.light .way-icon {
-  color: rgba(130, 65, 10, 0.72)
+  color: #8d642c;
 }
 
 body.light .way-title {
-  color: rgba(45, 18, 3, 0.9)
+  color: #3c2209;
+  font-size: 18px; /* УВЕЛИЧЕНО */
 }
 
 body.light .way-desc {
-  color: rgba(80, 35, 6, 0.72)
+  color: rgba(60, 34, 9, 0.85);
+  font-size: 17px; /* УВЕЛИЧЕНО */
 }
 
 body.light .socials-label {
-  color: rgba(110, 55, 10, 0.65)
+  color: #8d642c;
 }
 
 body.light .social-pill {
-  border-color: rgba(150, 80, 18, 0.25);
-  color: rgba(80, 35, 6, 0.72)
+  border-color: rgba(141, 100, 44, 0.4);
+  color: #8d642c;
 }
 
 body.light .social-pill:hover {
-  border-color: rgba(150, 80, 18, 0.5);
-  color: rgba(45, 18, 3, 0.92)
+  border-color: rgba(212, 132, 33, 0.6);
+  color: #3c2209;
+  background: rgba(212, 132, 33, 0.1);
 }
 
+/* ===== АДАПТИВ ===== */
 @media (max-width: 720px) {
   .support-layout {
     grid-template-columns: 1fr;
-    gap: 36px
+    gap: 32px;
   }
 
   .support-right {
-    padding-top: 0
+    padding-top: 20px;
   }
 
   .page-main {
-    padding: 36px 20px 60px
+    padding: 40px 24px 60px;
   }
 
   .page-title {
-    font-size: 34px
+    font-size: 38px;
+    letter-spacing: 2px;
+  }
+
+  .support-desc {
+    font-size: 18px;
+  }
+
+  .support-card {
+    padding: 18px 20px;
+  }
+
+  .support-card.compact {
+    padding: 16px 18px;
+  }
+
+  .card-title {
+    font-size: 18px;
+  }
+
+  .support-card.compact .card-title {
+    font-size: 17px;
+  }
+
+  .card-desc {
+    font-size: 16px;
+  }
+
+  .hbtn {
+    width: 100%;
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+
+  .support-card.compact .hbtn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .socials-row {
+    flex-wrap: wrap; /* На мобильном можно перенос */
+  }
+
+  .social-pill {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .support-note {
+    font-size: 16px;
+    padding: 16px 18px;
+  }
+
+  .way-title {
+    font-size: 16px;
+  }
+
+  .way-desc {
+    font-size: 15px;
   }
 }

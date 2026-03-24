@@ -147,7 +147,54 @@ if (platGrid && typeof ICONS !== 'undefined') {
     const a = document.createElement('a');
     a.className = 'plat-card';
     a.href = p.href;
-    if (p.href !== '#') a.target = '_blank';
+    if (p.href !== '#') a.tarconst
+    IS_LIVE = false;
+
+// Состояние Live
+    document.querySelectorAll('.live-dot').forEach(d => d.classList.toggle('online', IS_LIVE));
+    document.querySelectorAll('.nav-live').forEach(el => {
+      const statusText = el.lastChild;
+      if (statusText) statusText.textContent = IS_LIVE ? ' Live' : ' Offline';
+    });
+
+// Переключатель темы
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const isLight = document.body.classList.contains('light');
+        const newTheme = isLight ? 'dark' : 'light';
+        document.body.classList.toggle('light');
+        document.documentElement.className = newTheme;
+        localStorage.setItem('anri-theme', newTheme);
+      });
+    }
+
+// Генерация искр
+    const sparksContainer = document.getElementById('sparks');
+    if (sparksContainer) {
+      for (let i = 0; i < 15; i++) {
+        const s = document.createElement('div');
+        s.className = 'spark';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.bottom = Math.random() * 20 + '%';
+        s.style.animationDelay = Math.random() * 5 + 's';
+        sparksContainer.appendChild(s);
+      }
+    }
+
+// Бургер-меню
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const overlay = document.getElementById('mobile-overlay');
+
+    if (burger) {
+      burger.addEventListener('click', () => {
+        burger.classList.toggle('open');
+        mobileMenu.classList.toggle('open');
+        overlay.classList.toggle('open');
+      });
+    }
+    get = '_blank';
     a.innerHTML = `
       <div class="plat-ico-wrap">${ICONS[p.icon] || ''}</div>
       <div>

@@ -27,11 +27,47 @@
 <div class="bg-layer">
   <div class="bg-scene"></div>
   <div class="bg-temple-wrap">
-    <svg class="bg-temple" width="800" height="260" viewBox="0 0 800 260" preserveAspectRatio="xMidYMax meet">
-      <path d="M300 260L300 100L325 65L350 100L350 260Z" fill="#c87040" opacity=".5"/>
-      <path d="M370 260L370 70L400 25L430 70L430 260Z" fill="#c87040" opacity=".6"/>
-      <path d="M450 260L450 115L475 85L500 115L500 260Z" fill="#c87040" opacity=".45"/>
-      <path d="M240 260L760 260L730 205L270 205Z" fill="#8a5020" opacity=".35"/>
+    <svg class="bg-temple" width="900" height="260" viewBox="0 0 900 260" preserveAspectRatio="xMidYMax meet"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <!-- Дальняя левая гора -->
+      <polygon points="30,260 200,80 310,180 350,260" fill="#5a3318" opacity="0.55"/>
+      <!-- Снег дальней левой -->
+      <polygon points="200,80 224,108 208,124 182,112 170,122 158,100" fill="#c8a87a" opacity="0.5"/>
+      <!-- Грань/тень дальней левой -->
+      <polygon points="200,80 310,180 240,180 200,80" fill="#3a1e08" opacity="0.4"/>
+
+      <!-- Дальняя правая гора -->
+      <polygon points="590,260 730,90 840,160 870,260" fill="#5a3318" opacity="0.5"/>
+      <!-- Снег дальней правой -->
+      <polygon points="730,90 752,115 738,128 716,116 706,126 695,104" fill="#c8a87a" opacity="0.45"/>
+      <!-- Грань/тень дальней правой -->
+      <polygon points="730,90 840,160 790,180 730,90" fill="#3a1e08" opacity="0.35"/>
+
+      <!-- Центральная главная гора — светлая грань -->
+      <polygon points="150,260 450,18 750,260" fill="#6b3a18"/>
+
+      <!-- Центральная гора — тёмная правая грань (объём) -->
+      <polygon points="450,18 750,260 600,260 535,148 450,18" fill="#2e1208" opacity="0.75"/>
+
+      <!-- Снег главной вершины -->
+      <polygon points="450,18 488,62 472,82 448,74 426,82 406,64 390,70 370,55" fill="#d4b07a"/>
+      <!-- Снег - нижняя кромка чуть темнее -->
+      <polygon points="472,82 448,74 426,82 406,64 415,88 448,80 478,88" fill="#b8905a" opacity="0.6"/>
+
+      <!-- Снежные трещины/грани слева (как на картинке) -->
+      <polygon points="382,102 398,90 408,106 394,116" fill="#c8a070" opacity="0.9"/>
+      <polygon points="320,148 336,136 346,153 330,162" fill="#c8a070" opacity="0.75"/>
+      <polygon points="268,186 282,174 290,190 276,198" fill="#c8a070" opacity="0.6"/>
+      <polygon points="230,210 242,200 248,213 236,220" fill="#c8a070" opacity="0.5"/>
+
+      <!-- Снежные трещины/грани справа -->
+      <polygon points="510,122 524,132 516,144 502,134" fill="#9a7050" opacity="0.55"/>
+      <polygon points="558,158 570,168 562,180 550,170" fill="#9a7050" opacity="0.45"/>
+
+      <!-- Подножие — тень у основания -->
+      <polygon points="80,260 900,260 860,228 560,215 300,220 100,238" fill="#1e0e04" opacity="0.4"/>
+
     </svg>
   </div>
   <div class="sparks-wrap" id="sparks"></div>
