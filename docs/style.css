@@ -1189,3 +1189,63 @@ body.light .loader-sub {
     letter-spacing: 4px;
   }
 }
+
+/* ===== АДАПТИВ — КАРТИНКА ===== */
+
+/* Планшеты и меньше (900px) */
+@media (max-width: 900px) {
+  .hero-right {
+    justify-content: center;
+    margin-top: 30px;
+    order: 3;
+  }
+
+  .char-wrap {
+    width: 280px;
+    height: 380px;
+  }
+
+  .char-portal {
+    width: 450px;
+    height: 650px;
+    margin-top: 0; /* 👈 МЕНЯЙ ЗДЕСЬ: -30px = выше, 30px = ниже */
+  }
+}
+
+/* Телефоны (768px) */
+@media (max-width: 768px) {
+  .hero-right {
+    justify-content: center;
+    margin-top: 20px;
+    order: 3;
+  }
+
+  .char-wrap {
+    width: 240px;
+    height: 340px;
+  }
+
+  .char-portal {
+    width: 400px;
+    height: 600px;
+    margin-top: -20px; /* 👈 МЕНЯЙ ЗДЕСЬ */
+  }
+}
+
+/* Маленькие телефоны (480px) */
+@media (max-width: 480px) {
+  .hero-right {
+    margin-top: 15px;
+  }
+
+  .char-wrap {
+    width: 220px;
+    height: 320px;
+  }
+
+  .char-portal {
+    width: 350px;
+    height: 550px;
+    margin-top: -50px; /* 👈 МЕНЯЙ ЗДЕСЬ */
+  }
+}
